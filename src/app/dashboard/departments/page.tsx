@@ -9,6 +9,7 @@ import { usePositions } from "@/hooks/department-hooks/usePositions";
 import DepartmentsTab from "./screens/DepartmentsTab";
 import PositionsTab from "./screens/PositionsTab";
 import ResponsibilitiesTab from "./screens/ResponsibilitiesTab";
+import { isHrRole } from "@/utils/User_Role";
 
 type ActiveTab = 'departments' | 'positions' | 'responsibilities';
 
@@ -90,7 +91,7 @@ export default function DepartmentsAndPositionsPage() {
         </div>
 
         {/* Add button — only for dept and pos tabs */}
-        {deptRole === 'HR' && activeTab === 'departments' && (
+        {isHrRole(deptRole) && activeTab === 'departments' && (
           <button
             onClick={handleDeptAddClick}
             className="flex items-center gap-2 bg-brand-blue hover:opacity-95 shadow-md shadow-brand-blue/30 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:shadow-lg transition-all cursor-pointer"
@@ -98,7 +99,7 @@ export default function DepartmentsAndPositionsPage() {
             <Plus className="w-4 h-4" /> Add Department
           </button>
         )}
-        {deptRole === 'HR' && activeTab === 'positions' && (
+        {isHrRole(deptRole) && activeTab === 'positions' && (
           <button
             onClick={handlePosAddClick}
             className="flex items-center gap-2 bg-brand-blue hover:opacity-95 shadow-md shadow-brand-blue/30 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:shadow-lg transition-all cursor-pointer"

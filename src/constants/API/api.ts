@@ -4,6 +4,7 @@ export const AUTH_API = {
   LOGIN_DIRECTOR: `${DOMAIN_URL}/api/auth/director/login`,
   LOGIN_EMPLOYEE: `${DOMAIN_URL}/api/auth/employee/login`,
   LOGIN_HR: `${DOMAIN_URL}/api/auth/hr/login`,
+  LOGIN_HEAD: `${DOMAIN_URL}/api/auth/head/login`,
 }
 
 export const MANAGEMENT_API = {

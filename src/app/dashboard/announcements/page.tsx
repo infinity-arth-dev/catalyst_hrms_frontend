@@ -6,10 +6,11 @@ import { useAnnouncements } from '@/hooks/announcement-hooks/useAnnouncement';
 import { GlobalAlert } from '@/services/announcement.service';
 import { AnnouncementCard } from '@/components/cards/Announcement/AnnouncementCard';
 import { UpsertAlertModal } from '@/components/modals/UpsertAlertModal';
+import { isHrRole } from '@/utils/User_Role';
 
 export default function AnnouncementsPage() {
   const { alerts, isLoading, error, upsertAlert } = useAnnouncements();
-  const isHr = localStorage.getItem('role') === 'HR';
+  const isHr = typeof window !== 'undefined' && isHrRole(localStorage.getItem('role'));
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingAlert, setEditingAlert] = useState<GlobalAlert | null>(null);

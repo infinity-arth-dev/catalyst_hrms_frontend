@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Trash2, MapPin, Building2, Ban } from 'lucide-react';
 import { Holiday } from '@/services/holiday.service';
+import { isHrRole } from '@/utils/User_Role';
 
 interface HolidayCardProps {
     holiday: Holiday;
@@ -11,7 +12,7 @@ export const HolidayCard: React.FC<HolidayCardProps> = ({ holiday, onDelete }) =
     const [isHR, setIsHR] = useState(false);
 
     useEffect(() => {
-        setIsHR(localStorage.getItem('role') === 'HR');
+        setIsHR(isHrRole(localStorage.getItem('role')));
     }, []);
 
     const isActive = holiday.isActive !== false;

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Megaphone, Edit2, Ban, ExternalLink, Smartphone, Sparkles, Info } from 'lucide-react';
 import { GlobalAlert } from '@/services/announcement.service';
+import { isHrRole } from '@/utils/User_Role';
 
 interface AnnouncementCardProps {
     alert: GlobalAlert;
@@ -10,7 +11,7 @@ interface AnnouncementCardProps {
 export const AnnouncementCard: React.FC<AnnouncementCardProps> = ({ alert, onEdit }) => {
     // Track if the image fails to load (fixes the broken image issue seen in your UI)
     const [imageError, setImageError] = useState(false);
-    const isHr = localStorage.getItem('role') === 'HR';
+    const isHr = typeof window !== 'undefined' && isHrRole(localStorage.getItem('role'));
 
     const isActive = alert.isActive !== false;
     const isPromo = alert.type === 'promo';

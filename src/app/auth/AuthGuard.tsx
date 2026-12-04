@@ -44,8 +44,14 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Scenario C: Block HR/Directors from accessing the Employee Self-Service Portal
+    // Scenario C: Block HR/Directors/Head from accessing the Employee Self-Service Portal
     if (!isEmployee && pathname.startsWith("/portal")) {
+      router.replace("/dashboard");
+      return;
+    }
+
+    // Scenario D: Block HEAD role from accessing Payroll routes directly
+    if (role === "HEAD" && pathname.startsWith("/dashboard/payroll")) {
       router.replace("/dashboard");
       return;
     }

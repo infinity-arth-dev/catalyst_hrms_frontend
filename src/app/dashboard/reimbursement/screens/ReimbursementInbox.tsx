@@ -4,6 +4,7 @@
 
 import { useAdminReimbursementInbox } from "@/hooks/reimbursement-hooks/useReimbursementInbox";
 import { useEffect, useState } from "react";
+import { isHrRole } from "@/utils/User_Role";
 
 export default function ReimbursementInbox() {
     const {
@@ -22,7 +23,7 @@ export default function ReimbursementInbox() {
     // Safely read role on client mount and store as boolean
     useEffect(() => {
         const storedRole = localStorage.getItem("role");
-        setIsHr(storedRole === "HR");
+        setIsHr(isHrRole(storedRole));
     }, []);
 
     return (

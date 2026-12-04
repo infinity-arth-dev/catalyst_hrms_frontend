@@ -6,6 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import GradientButton from '@/components/buttons/GradientButton';
 import PageTitleHeader from '@/components/elements/PageTitleHeader';
 import { useEffect, useState } from 'react';
+import { isHrRole } from '@/utils/User_Role';
 
 export default function ViewEmployeeProfilePage() {
     const {
@@ -23,7 +24,7 @@ export default function ViewEmployeeProfilePage() {
     // Safely read role on client mount and store as boolean
     useEffect(() => {
         const storedRole = localStorage.getItem("role");
-        setIsHr(storedRole === "HR");
+        setIsHr(isHrRole(storedRole));
     }, []);
 
     if (loading) {

@@ -1,5 +1,6 @@
 import React from "react";
 import { Edit2, Trash2, Loader2, Undo2 } from "lucide-react";
+import { isHrRole } from "@/utils/User_Role";
 
 export default function DepartmentsTab({
   deptRole,
@@ -23,7 +24,7 @@ export default function DepartmentsTab({
             <thead className="sticky top-0 z-10 bg-gray-50/95 dark:bg-[#1a1a2e]/95 backdrop-blur-sm shadow-sm">
               <tr className="border-b border-gray-200 dark:border-white/10">
                 <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Department Name</th>
-                {deptRole === 'HR' && (
+                {isHrRole(deptRole) && (
                   <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right w-32">Actions</th>
                 )}
               </tr>
@@ -48,7 +49,7 @@ export default function DepartmentsTab({
                         <span className="ml-2 text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full">Deleted</span>
                       )}
                     </td>
-                    {deptRole === 'HR' && (
+                    {isHrRole(deptRole) && (
                       <td className="px-6 py-4 text-sm text-right">
                         <div className="flex items-center justify-end gap-2">
                           {dept.isActive === false ? (

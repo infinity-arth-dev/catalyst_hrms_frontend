@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import { DEPARTMENTS } from '@/hooks/employee-hooks/useAddEmployee';
 import { useEffect, useState } from 'react';
 import { useDepartments } from '@/hooks/department-hooks/useDepartments';
+import { isHrRole } from '@/utils/User_Role';
 
 export default function EmployeePage() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function EmployeePage() {
   // Safely read role on client mount and store as boolean
   useEffect(() => {
     const storedRole = localStorage.getItem("role");
-    setIsHr(storedRole === "HR");
+    setIsHr(isHrRole(storedRole));
   }, []);
 
   const handleNewEmployee = () => {

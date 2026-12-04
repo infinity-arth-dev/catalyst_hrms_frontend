@@ -1,5 +1,6 @@
 import React from "react";
 import { Edit2, Trash2, Plus, Loader2, X, Check } from "lucide-react";
+import { isHrRole } from "@/utils/User_Role";
 
 export default function ResponsibilitiesTab({
   deptRole,
@@ -23,7 +24,7 @@ export default function ResponsibilitiesTab({
 }: any) {
   return (
     <div className="space-y-8">
-      {deptRole === 'HR' && (
+      {isHrRole(deptRole) && (
         <div className="bg-white dark:bg-[#111] rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm p-6 space-y-6">
 
           {/* Position Dropdown */}

@@ -3,6 +3,7 @@
 import { PendingCorrectionItem } from "@/hooks/attendance-hooks/usePendingCorrections";
 import { formatDate } from "@/utils/Date-TimeHelpers";
 import { useEffect, useState } from "react";
+import { isHrRole } from "@/utils/User_Role";
 
 interface CorrectionCardProps {
     req: PendingCorrectionItem;
@@ -125,8 +126,8 @@ export default function CorrectionCard({
             {/* Footer: Dynamic Actions based on isHistory & HR Role */}
             <div className="pt-4 border-t border-gray-100 dark:border-gray-700">
                 {!isHistory ? (
-                    role === "HR" ? (
-                        /* Show Action Buttons ONLY for HR */
+                    isHrRole(role) ? (
+                        /* Show Action Buttons ONLY for HR/HEAD */
                         <div className="flex gap-3">
                             <button
                                 onClick={() => onReject && onReject(req.attendanceId)}

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { departmentService, Department } from "@/services/department.service";
+import { isHrRole } from "@/utils/User_Role";
 
 export function useDepartments() {
   const [departments, setDepartments] = useState<Department[]>([]);
@@ -16,7 +17,7 @@ export function useDepartments() {
     setIsLoading(true);
     setError(null);
     try {
-      const data = await departmentService.getAllDepartments(role === "HR");
+      const data = await departmentService.getAllDepartments(isHrRole(role));
       // Sort so active items are at the top and deleted ones are at the bottom
       const sortedData = data.sort((a: any, b: any) => {
         if (a.isActive === b.isActive) return 0;

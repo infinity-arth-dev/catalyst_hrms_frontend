@@ -35,31 +35,32 @@ export const DASHBOARD_NAV = [
                 title: "Employee Management",
                 url: "/dashboard/employees",
                 icon: Users,
-                requiredRoles: ["HR", "DIRECTOR"],
+                requiredRoles: ["HR", "DIRECTOR", "HEAD"],
             },
             {
                 title: "Departments",
                 url: "/dashboard/departments",
                 icon: Building2,
-                requiredRoles: ["HR", "DIRECTOR"],
+                requiredRoles: ["HR", "DIRECTOR", "HEAD"],
             },
             {
                 title: "Leave Management",
                 url: "/dashboard/leaves",
                 icon: PlaneTakeoff,
-                requiredRoles: ["HR", "DIRECTOR"],
+                requiredRoles: ["HR", "DIRECTOR", "HEAD"],
             },
             {
                 title: "Payroll",
                 url: "/dashboard/payroll",
                 icon: CreditCard,
                 requiredRoles: ["HR", "DIRECTOR"],
+                excludedRoles: ["HEAD"],
             },
             {
                 title: "Reimbursement",
                 url: "/dashboard/reimbursement",
                 icon: HandCoins,
-                requiredRoles: ["HR", "DIRECTOR"],
+                requiredRoles: ["HR", "DIRECTOR", "HEAD"],
             },
             // {
             //     title: "Gurukul Admin",
@@ -71,13 +72,13 @@ export const DASHBOARD_NAV = [
                 title: "Announcements",
                 url: "/dashboard/announcements",
                 icon: Megaphone,
-                requiredRoles: ["HR", "DIRECTOR"],
+                requiredRoles: ["HR", "DIRECTOR", "HEAD"],
             },
             {
                 title: "Holidays",
                 url: "/dashboard/holidays",
                 icon: CalendarCheck,
-                requiredRoles: ["HR", "DIRECTOR"],
+                requiredRoles: ["HR", "DIRECTOR", "HEAD"],
             },
 
             

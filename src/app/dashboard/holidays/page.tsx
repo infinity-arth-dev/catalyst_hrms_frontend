@@ -5,9 +5,10 @@ import { Calendar as CalendarIcon, Plus, Loader2, AlertCircle } from 'lucide-rea
 import { useHolidays } from '@/hooks/holiday-hooks/useHolidays';
 import { HolidayCard } from '@/components/cards/Holiday/HolidayCard';
 import { AddHolidayModal } from '@/components/modals/AddHolidayModal';
+import { isHrRole } from '@/utils/User_Role';
 
 export default function HolidaysPage() {
-  const isHR = localStorage.getItem('role') === 'HR'; // Check if the user is HR
+  const isHR = typeof window !== 'undefined' && isHrRole(localStorage.getItem('role')); // Check if the user is HR/HEAD
   const currentYear = new Date().getFullYear();
   const {
     holidays,

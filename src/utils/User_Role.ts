@@ -1,5 +1,9 @@
 import { DASHBOARD_NAV } from "@/constants/Sidebar/navigation";
 
+/** Returns true for roles that have HR management panel permissions (HR and HEAD). */
+export const isHrRole = (role: string | null | undefined): boolean =>
+    role === "HR" || role === "HEAD";
+
 export function getFilteredNav(navGroups: typeof DASHBOARD_NAV) {
     if (typeof window === "undefined") return navGroups;
 

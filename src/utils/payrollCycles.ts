@@ -1,8 +1,8 @@
 export interface PayrollCycle {
-    label: string; // e.g. "Jul–Aug 2026"
-    startDate: string; // "2026-07-21"
-    endDate: string; // "2026-08-20"
-    formattedRange: string; // "21 Jul 2026 → 20 Aug 2026"
+    label: string; // e.g. "Aug 2026"
+    startDate: string; // "2026-08-01"
+    endDate: string; // "2026-08-31"
+    formattedRange: string; // "1 Aug 2026 → 31 Aug 2026"
 }
 
 export function generatePayrollCycles(pastMonthsCount: number = 10): PayrollCycle[] {
@@ -13,22 +13,18 @@ export function generatePayrollCycles(pastMonthsCount: number = 10): PayrollCycl
 
     // Generate from 1 upcoming month down to pastMonthsCount
     for (let i = -1; i < pastMonthsCount; i++) {
-        const cycleStart = new Date(currentYear, currentMonth - i - 1, 21);
-        const cycleEnd = new Date(currentYear, currentMonth - i, 20);
+        const cycleStart = new Date(currentYear, currentMonth - i, 1);
+        const cycleEnd = new Date(currentYear, currentMonth - i + 1, 0);
 
-        const startMonthName = cycleStart.toLocaleString('en-US', { month: 'short' });
-        const endMonthName = cycleEnd.toLocaleString('en-US', { month: 'short' });
-        const startYear = cycleStart.getFullYear();
-        const endYear = cycleEnd.getFullYear();
-
-        const labelYear = startYear === endYear ? `${startYear}` : `${startYear}-${endYear}`;
-        const label = `${startMonthName}-${endMonthName} ${labelYear}`;
+        const monthName = cycleStart.toLocaleString('en-US', { month: 'short' });
+        const year = cycleStart.getFullYear();
+        const label = `${monthName} ${year}`;
 
         const formatToDateString = (d: Date) => {
-            const year = d.getFullYear();
-            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
             const day = String(d.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
+            return `${y}-${m}-${day}`;
         };
 
         const formatReadable = (d: Date) =>

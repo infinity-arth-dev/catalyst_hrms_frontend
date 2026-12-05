@@ -3,21 +3,20 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { payrollService, GetPayrollParams } from "@/services/payroll.service";
 
-// ─── STATIC CYCLE DEFINITIONS ───
-export const MONTH_CYCLES = [
-    { value: 1, label: "Dec 21 - Jan 20 (Jan Cycle)" },
-    { value: 2, label: "Jan 21 - Feb 20 (Feb Cycle)" },
-    { value: 3, label: "Feb 21 - Mar 20 (Mar Cycle)" },
-    { value: 4, label: "Mar 21 - Apr 20 (Apr Cycle)" },
-    { value: 5, label: "Apr 21 - May 20 (May Cycle)" },
-    { value: 6, label: "May 21 - Jun 20 (Jun Cycle)" },
-    { value: 7, label: "Jun 21 - Jul 20 (Jul Cycle)" },
-    { value: 8, label: "Jul 21 - Aug 20 (Aug Cycle)" },
-    { value: 9, label: "Aug 21 - Sep 20 (Sep Cycle)" },
-    { value: 10, label: "Sep 21 - Oct 20 (Oct Cycle)" },
-    { value: 11, label: "Oct 21 - Nov 20 (Nov Cycle)" },
-    { value: 12, label: "Nov 21 - Dec 20 (Dec Cycle)" }
-];
+// ─── STATIC / DYNAMIC 1ST-TO-MONTH-END CYCLE DEFINITIONS ───
+export const getMonthCycles = (year: number) =>
+    Array.from({ length: 12 }, (_, idx) => {
+        const month = idx + 1;
+        const monthDate = new Date(year, idx, 1);
+        const monthShort = monthDate.toLocaleString("en-US", { month: "short" });
+        const lastDay = new Date(year, month, 0).getDate();
+        return {
+            value: month,
+            label: `${monthShort} 1 - ${monthShort} ${lastDay} (${monthShort} Cycle)`,
+        };
+    });
+
+export const MONTH_CYCLES = getMonthCycles(new Date().getFullYear());
 
 export const getYearOptions = () => {
     const currentYear = new Date().getFullYear();
@@ -27,17 +26,10 @@ export const getYearOptions = () => {
 export function usePayrollDashboard(initialUserId: string) {
     const initialCycle = useMemo(() => {
         const now = new Date();
-        const d = now.getDate();
-        const m = now.getMonth();
-        let y = now.getFullYear();
-
-        let targetMonth = d > 20 ? m + 2 : m + 1;
-
-        if (targetMonth > 12) {
-            targetMonth = 1;
-            y++;
-        }
-        return { targetMonth, targetYear: y };
+        return {
+            targetMonth: now.getMonth() + 1,
+            targetYear: now.getFullYear(),
+        };
     }, []);
 
     const [search, setSearch] = useState("");
@@ -72,8 +64,8 @@ export function usePayrollDashboard(initialUserId: string) {
     }, [search]);
 
     const cycleData = useMemo(() => {
-        const fromD = new Date(selectedYear, selectedMonth - 2, 21, 0, 0, 0);
-        const toD = new Date(selectedYear, selectedMonth - 1, 20, 23, 59, 59);
+        const fromD = new Date(selectedYear, selectedMonth - 1, 1, 0, 0, 0);
+        const toD = new Date(selectedYear, selectedMonth, 0, 23, 59, 59);
 
         const formatYMD = (d: Date) => {
             const y = d.getFullYear();
@@ -89,6 +81,8 @@ export function usePayrollDashboard(initialUserId: string) {
             targetYear: selectedYear
         };
     }, [selectedYear, selectedMonth]);
+
+    const monthOptions = useMemo(() => getMonthCycles(selectedYear), [selectedYear]);
 
     const fetchPayrolls = useCallback(async () => {
         const trimmedSearch = debouncedSearch.trim();
@@ -255,6 +249,6 @@ export function usePayrollDashboard(initialUserId: string) {
         selectedMonth,
         setSelectedMonth,
         yearOptions: getYearOptions(),
-        monthOptions: MONTH_CYCLES
+        monthOptions
     };
 }

@@ -52,7 +52,7 @@ export default function SelectPayrollCycleModal({
                                 Select Payroll Cycle
                             </h2>
                             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                21st to 20th recurring statement periods
+                                1st to month-end recurring statement periods
                             </p>
                         </div>
                         <button

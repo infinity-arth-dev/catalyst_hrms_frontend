@@ -35,6 +35,12 @@ export default function PayrollDrawer({ isOpen, onClose, slip }: AttendanceDrawe
             case "P":
             case "PRESENT":
                 return "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800/50";
+            case "WEEKOFFWORK":
+            case "HOLIDAYWORK":
+                return "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700";
+            case "WEEKOFFHALFWORK":
+            case "HOLIDAYHALFWORK":
+                return "bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border-teal-300 dark:border-teal-700";
             case "A":
             case "ABSENT":
             case "SANDWICHED":
@@ -68,6 +74,8 @@ export default function PayrollDrawer({ isOpen, onClose, slip }: AttendanceDrawe
         switch (normalizedType) {
             case "P":
             case "PRESENT":
+            case "WEEKOFFWORK":
+            case "HOLIDAYWORK":
                 return <CheckCircle2 size={16} className="text-green-500 fill-green-100" />;
             case "A":
             case "ABSENT":
@@ -83,6 +91,8 @@ export default function PayrollDrawer({ isOpen, onClose, slip }: AttendanceDrawe
             case "H":
             case "HALFDAY":
             case "HALF":
+            case "WEEKOFFHALFWORK":
+            case "HOLIDAYHALFWORK":
                 return <CloudSun size={16} className="text-amber-600 fill-amber-100" />;
             default:
                 return <Circle size={16} className="text-gray-400" />;
@@ -95,7 +105,7 @@ export default function PayrollDrawer({ isOpen, onClose, slip }: AttendanceDrawe
         { label: "Absent (A)", value: "A" },
         { label: "Week Off (WO)", value: "WO" },
         { label: "Leave (L)", value: "L" },
-        { label: "Comp Off", value: "CompOff" },
+        { label: "Double Pay", value: "DoublePay" },
         { label: "Half Day", value: "Half" },
         { label: "Sandwich", value: "Sandwiched" },
     ];
@@ -151,14 +161,14 @@ export default function PayrollDrawer({ isOpen, onClose, slip }: AttendanceDrawe
 
         const type = String(day?.type || "").trim().toUpperCase();
 
-        if (activeFilter === "P") return type === "P" || type === "PRESENT";
+        if (activeFilter === "P") return type === "P" || type === "PRESENT" || type === "WEEKOFFWORK" || type === "HOLIDAYWORK";
         if (activeFilter === "A") return type === "A" || type === "ABSENT" || type === "SANDWICHED";
-        if (activeFilter === "WO") return type === "WO" || type === "WEEKOFF";
+        if (activeFilter === "WO") return type === "WO" || type === "WEEKOFF" || type === "WEEKOFFWORK" || type === "WEEKOFFHALFWORK";
         if (activeFilter === "L") return type === "L" || type === "PAIDLEAVE" || type === "LEAVE";
-        if (activeFilter === "CompOff") return type === "COMPOFF" || type === "HALFCOMPOFF";
+        if (activeFilter === "DoublePay") return type === "WEEKOFFWORK" || type === "WEEKOFFHALFWORK" || type === "HOLIDAYWORK" || type === "HOLIDAYHALFWORK";
 
-        // Updated: Added "HALFDAY" to match the string in your data
-        if (activeFilter === "Half") return type === "HALF" || type === "H" || type === "HALFDAY";
+        // Updated: Added "HALFDAY" and double-pay half work types
+        if (activeFilter === "Half") return type === "HALF" || type === "H" || type === "HALFDAY" || type === "WEEKOFFHALFWORK" || type === "HOLIDAYHALFWORK";
 
         return type === activeFilter.toUpperCase();
     });
@@ -239,7 +249,7 @@ export default function PayrollDrawer({ isOpen, onClose, slip }: AttendanceDrawe
                                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getTypeStyles(day.type)}`}>
                                             {day.type}
                                         </span>
-                                        <span className="text-sm font-bold w-8 text-right text-gray-900 dark:text-white">
+                                        <span className="text-sm font-bold min-w-[2.5rem] text-right text-gray-900 dark:text-white">
                                             +{day.value}
                                         </span>
                                     </div>

@@ -36,9 +36,13 @@ export default function PayrollDetailModal({ isOpen, onClose, slip }: PayrollDet
     const getBadgeStyle = (type: string) => {
         switch (type) {
             case "Present":
+            case "WeekOffWork":
+            case "HolidayWork":
                 return { bg: "bg-emerald-100 dark:bg-emerald-500/10", text: "text-emerald-700 dark:text-emerald-400", Icon: CheckCircle2 };
             case "HalfDay":
             case "HalfCompOff":
+            case "WeekOffHalfWork":
+            case "HolidayHalfWork":
                 return { bg: "bg-amber-100 dark:bg-amber-500/10", text: "text-amber-700 dark:text-amber-400", Icon: CloudSun };
             case "Holiday":
                 return { bg: "bg-indigo-100 dark:bg-indigo-500/10", text: "text-indigo-700 dark:text-indigo-400", Icon: Calendar };
@@ -136,6 +140,12 @@ export default function PayrollDetailModal({ isOpen, onClose, slip }: PayrollDet
                                         <span className="font-medium text-gray-600 dark:text-gray-400">Allowances</span>
                                         <span className="font-semibold text-gray-900 dark:text-white">₹{slip.earnings?.allowances?.toFixed(2)}</span>
                                     </div>
+                                    {(slip.earnings?.extraPay || 0) > 0 && (
+                                        <div className="flex justify-between items-center text-xs">
+                                            <span className="font-medium text-gray-600 dark:text-gray-400">Extra Pay</span>
+                                            <span className="font-semibold text-emerald-600 dark:text-emerald-400">₹{slip.earnings.extraPay.toFixed(2)}</span>
+                                        </div>
+                                    )}
                                     {slip.earnings?.reimbursements > 0 && (
                                         <div className="flex justify-between items-center text-xs">
                                             <span className="font-medium text-gray-600 dark:text-gray-400">Reimbursements</span>
@@ -220,7 +230,7 @@ export default function PayrollDetailModal({ isOpen, onClose, slip }: PayrollDet
                                                     <span className={`px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wide ${style.bg} ${style.text}`}>
                                                         {item.type}
                                                     </span>
-                                                    <span className="text-sm font-bold text-gray-900 dark:text-white w-8 text-right">
+                                                    <span className="text-sm font-bold text-gray-900 dark:text-white min-w-[2.5rem] text-right">
                                                         +{item.value}
                                                     </span>
                                                 </div>

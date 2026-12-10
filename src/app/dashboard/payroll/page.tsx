@@ -49,12 +49,15 @@ export default function PayrollDashboard({ currentUserId }: PayrollDashboardProp
 
     const renderAttendancePills = (slip: any) => {
         const pills = [];
+        const doublePayCount = (slip.paidDaysBreakdown || []).filter((d: any) =>
+            ["WeekOffWork", "WeekOffHalfWork", "HolidayWork", "HolidayHalfWork"].includes(d?.type)
+        ).length;
 
         if (slip.presentDays > 0) pills.push({ label: `${slip.presentDays} P`, color: "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400" });
         if (slip.weekOffs > 0) pills.push({ label: `${slip.weekOffs} WO`, color: "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400" });
         if (slip.paidLeaves > 0) pills.push({ label: `${slip.paidLeaves} L`, color: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400" });
         if (slip.holidays > 0) pills.push({ label: `${slip.holidays} Holiday`, color: "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400" });
-        if (slip.compOffDays > 0) pills.push({ label: `${slip.compOffDays} CO`, color: "bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400" });
+        if (doublePayCount > 0) pills.push({ label: `${doublePayCount} Double Pay`, color: "bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-semibold" });
         if (slip.halfDays > 0) pills.push({ label: `${slip.halfDays} H`, color: "bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400" });
         if (slip.absentDays > 0) pills.push({ label: `${slip.absentDays} A`, color: "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 font-bold" });
 
@@ -148,6 +151,7 @@ export default function PayrollDashboard({ currentUserId }: PayrollDashboardProp
                                 <th className="p-4">Basic Salary</th>
                                 <th className="p-4">Gross Salary</th>
                                 <th className="p-4">Allowances</th>
+                                <th className="p-4">Extra Pay</th>
                                 <th className="p-4">Reimbursements</th>
                                 <th className="p-4">Deductions</th>
                                 <th className="p-4">Net Salary</th>
@@ -157,11 +161,11 @@ export default function PayrollDashboard({ currentUserId }: PayrollDashboardProp
                         <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-primary dark:text-white transition-colors duration-300">
                             {isLoading ? (
                                 <tr>
-                                    <td colSpan={11} className="p-8 text-center text-sm text-gray-400">Loading payroll entries...</td>
+                                    <td colSpan={12} className="p-8 text-center text-sm text-gray-400">Loading payroll entries...</td>
                                 </tr>
                             ) : payrolls.length === 0 ? (
                                 <tr>
-                                    <td colSpan={11} className="p-8 text-center text-sm text-gray-400">No records found matching filters.</td>
+                                    <td colSpan={12} className="p-8 text-center text-sm text-gray-400">No records found matching filters.</td>
                                 </tr>
                             ) : (
                                 payrolls.map((slip: any) => (
@@ -193,6 +197,15 @@ export default function PayrollDashboard({ currentUserId }: PayrollDashboardProp
                                         </td>
                                         <td className="p-4 text-sm">
                                             ₹{slip.earnings?.allowances?.toLocaleString() || 0}
+                                        </td>
+                                        <td className="p-4 text-sm">
+                                            {(slip.earnings?.extraPay || 0) > 0 ? (
+                                                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                                                    +₹{slip.earnings.extraPay.toLocaleString()}
+                                                </span>
+                                            ) : (
+                                                <span className="text-gray-400 dark:text-gray-500">₹0</span>
+                                            )}
                                         </td>
                                         <td className="p-4 text-sm">
                                             {slip.reimbursementsList?.length > 0 ? (

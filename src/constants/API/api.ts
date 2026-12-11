@@ -37,6 +37,7 @@ export const HR_API = {
   GET_PROFILE: `/api/web/hr/get-profile`,
   CHANGE_PASSWORD: `/api/web/hr/change-password`,
 
+  MARK_MANUAL_ATTENDANCE: `/api/web/hr/attendance/manual`,
   APPROVE_CORRECTION: (id: string) => `/api/web/hr/attendance/corrections/${id}/approve`,
   REJECT_CORRECTION: (id: string) => `/api/web/hr/attendance/corrections/${id}/reject`,
 

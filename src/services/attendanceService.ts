@@ -31,6 +31,19 @@ export const attendanceService = {
         await apiClient.patch(HR_API.APPROVE_CORRECTION(attendanceId));
     },
 
+    async markManualAttendance(payload: {
+        employeeId: string;
+        date: string;
+        status: string;
+        workMode: string;
+        inTime?: string;
+        outTime?: string;
+        remark?: string;
+    }) {
+        const response = await apiClient.post(HR_API.MARK_MANUAL_ATTENDANCE, payload);
+        return response.data;
+    },
+
     async rejectCorrection(attendanceId: string, remark: string): Promise<void> {
         await apiClient.patch(HR_API.REJECT_CORRECTION(attendanceId), {
             remark: remark

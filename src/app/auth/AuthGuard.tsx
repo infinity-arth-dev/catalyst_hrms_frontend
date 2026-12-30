@@ -44,16 +44,30 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Scenario C: Block HR/Directors/Head from accessing the Employee Self-Service Portal
+    // Scenario C: Block HR/Directors/Admin from accessing the Employee Self-Service Portal
     if (!isEmployee && pathname.startsWith("/portal")) {
       router.replace("/dashboard");
       return;
     }
 
-    // Scenario D: Block HEAD role from accessing Payroll routes directly
-    if (role === "HEAD" && pathname.startsWith("/dashboard/payroll")) {
-      router.replace("/dashboard");
-      return;
+    // Scenario D: Restrict ADMIN role strictly to allowed dashboard routes
+    if (role === "ADMIN") {
+      const allowedAdminRoutes = [
+        "/dashboard",
+        "/dashboard/attendance",
+        "/dashboard/leaves",
+        "/dashboard/reimbursement",
+        "/dashboard/profile",
+      ];
+      const isAllowed = allowedAdminRoutes.some((route) =>
+        route === "/dashboard"
+          ? pathname === "/dashboard"
+          : pathname === route || pathname.startsWith(`${route}/`)
+      );
+      if (pathname.startsWith("/dashboard") && !isAllowed) {
+        router.replace("/dashboard");
+        return;
+      }
     }
 
     // If they pass all security checks, render the page

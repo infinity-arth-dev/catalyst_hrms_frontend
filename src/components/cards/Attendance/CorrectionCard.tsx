@@ -127,7 +127,7 @@ export default function CorrectionCard({
             <div className="pt-4 border-t border-gray-100 dark:border-gray-700">
                 {!isHistory ? (
                     isHrRole(role) ? (
-                        /* Show Action Buttons ONLY for HR/HEAD */
+                        /* Show Action Buttons ONLY for HR/ADMIN */
                         <div className="flex gap-3">
                             <button
                                 onClick={() => onReject && onReject(req.attendanceId)}

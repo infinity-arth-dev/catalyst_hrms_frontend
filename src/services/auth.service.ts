@@ -7,8 +7,8 @@ export const authService = {
     const response = await axios.post(AUTH_API.LOGIN_HR, { idCode, password });
     return response.data;
   },
-  loginHead: async (idCode: string, password: string) => {
-    const response = await axios.post(AUTH_API.LOGIN_HEAD, { idCode, password });
+  loginAdmin: async (idCode: string, password: string) => {
+    const response = await axios.post(AUTH_API.LOGIN_ADMIN, { idCode, password });
     return response.data;
   },
   loginDirector: async (idCode: string, password: string) => {

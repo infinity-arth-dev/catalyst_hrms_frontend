@@ -4,7 +4,7 @@ export const AUTH_API = {
   LOGIN_DIRECTOR: `${DOMAIN_URL}/api/auth/director/login`,
   LOGIN_EMPLOYEE: `${DOMAIN_URL}/api/auth/employee/login`,
   LOGIN_HR: `${DOMAIN_URL}/api/auth/hr/login`,
-  LOGIN_HEAD: `${DOMAIN_URL}/api/auth/head/login`,
+  LOGIN_ADMIN: `${DOMAIN_URL}/api/auth/admin/login`,
 }
 
 export const MANAGEMENT_API = {
@@ -37,6 +37,7 @@ export const HR_API = {
   GET_PROFILE: `/api/web/hr/get-profile`,
   CHANGE_PASSWORD: `/api/web/hr/change-password`,
 
+  MARK_MANUAL_ATTENDANCE: `/api/web/hr/attendance/manual`,
   APPROVE_CORRECTION: (id: string) => `/api/web/hr/attendance/corrections/${id}/approve`,
   REJECT_CORRECTION: (id: string) => `/api/web/hr/attendance/corrections/${id}/reject`,
 
@@ -148,5 +149,7 @@ export const KYC_API = {
 };
 
 export const MAIL_API = {
-  SEND_LETTER_EMAIL: `/mail/send-letter`,
+  SEND_LETTER_EMAIL: `/api/mail/send-letter`,
+  GET_LETTER_HISTORY: `/api/mail/history`,
+  GET_LETTER_HISTORY_BY_ID: (id: string) => `/api/mail/history/${id}`,
 };

@@ -8,7 +8,7 @@ import { AddHolidayModal } from '@/components/modals/AddHolidayModal';
 import { isHrRole } from '@/utils/User_Role';
 
 export default function HolidaysPage() {
-  const isHR = typeof window !== 'undefined' && isHrRole(localStorage.getItem('role')); // Check if the user is HR/HEAD
+  const isHR = typeof window !== 'undefined' && isHrRole(localStorage.getItem('role')); // Check if the user is HR/ADMIN
   const currentYear = new Date().getFullYear();
   const {
     holidays,

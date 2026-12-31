@@ -22,13 +22,13 @@ export const useLogin = () => {
             return;
         }
 
-        // Updated Regex: The '?' makes (HR|DT|HD) optional. 
-        const codeRegex = /^CB(HR|DT|HD)?\d{3,5}$/;
+        // Updated Regex: The '?' makes (HR|DT|AD) optional. 
+        const codeRegex = /^CB(HR|DT|AD)?\d{3,5}$/;
 
         // const codeRegex = /^IA(HR|DT)\d{3}$/;
 
         if (!codeRegex.test(employeeCode)) {
-            setError("Invalid code format. Expected: CB00141, CBHR001, CBHD001, or CBDT001.");
+            setError("Invalid code format. Expected: CB00141, CBHR001, CBAD001, or CBDT001.");
             setLoading(false);
             return;
         }
@@ -36,7 +36,7 @@ export const useLogin = () => {
         try {
             // Determine the role based on the prefix
             const isHR = employeeCode.startsWith("CBHR");
-            const isHead = employeeCode.startsWith("CBHD");
+            const isAdmin = employeeCode.startsWith("CBAD");
             const isDirector = employeeCode.startsWith("CBDT");
 
             let data;
@@ -46,9 +46,9 @@ export const useLogin = () => {
             if (isHR) {
                 roleToStore = "HR";
                 data = await authService.loginHR(employeeCode, password);
-            } else if (isHead) {
-                roleToStore = "HEAD";
-                data = await authService.loginHead(employeeCode, password);
+            } else if (isAdmin) {
+                roleToStore = "ADMIN";
+                data = await authService.loginAdmin(employeeCode, password);
             } else if (isDirector) {
                 roleToStore = "DIRECTOR";
                 data = await authService.loginDirector(employeeCode, password);

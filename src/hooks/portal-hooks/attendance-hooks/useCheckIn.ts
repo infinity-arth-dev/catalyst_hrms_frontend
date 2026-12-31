@@ -25,6 +25,33 @@ export const useCheckIn = (onSuccessCallback?: () => void) => {
 
     const [loadingConfig, setLoadingConfig] = useState<boolean>(true);
     const [actionLoading, setActionLoading] = useState<boolean>(false);
+    const [fieldPhoto, setFieldPhoto] = useState<File | null>(null);
+    const [fieldPhotoPreview, setFieldPhotoPreview] = useState<string | null>(null);
+
+    const setFieldCapturedPhoto = useCallback((file: File, previewUrl: string) => {
+        setFieldPhotoPreview((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return previewUrl;
+        });
+        setFieldPhoto(file);
+    }, []);
+
+    const clearFieldPhoto = useCallback(() => {
+        setFieldPhotoPreview((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return null;
+        });
+        setFieldPhoto(null);
+    }, []);
+
+    useEffect(() => {
+        return () => {
+            setFieldPhotoPreview((prev) => {
+                if (prev) URL.revokeObjectURL(prev);
+                return null;
+            });
+        };
+    }, []);
 
     // 1. Fetch Config, Status, and Managers on Mount
     useEffect(() => {
@@ -116,23 +143,34 @@ export const useCheckIn = (onSuccessCallback?: () => void) => {
     // 3. Validation state for the Check-In/Out button
     const canAct = useMemo(() => {
         if (actionLoading || loadingConfig) return false;
-        if (workMode !== 'Office') return true;
-        return geoStatus === 'valid' && coords !== null;
-    }, [actionLoading, loadingConfig, workMode, geoStatus, coords]);
+        if (workMode === 'Office') {
+            return geoStatus === 'valid' && coords !== null;
+        }
+        if (workMode === 'Field' && !todayRecord?.inTime) {
+            return coords !== null && fieldPhoto !== null;
+        }
+        return true;
+    }, [actionLoading, loadingConfig, workMode, geoStatus, coords, fieldPhoto, todayRecord?.inTime]);
 
     // 4. API Submission for Check-In
     const submitCheckIn = async () => {
         if (!canAct) return;
+        if (workMode === 'Field' && !fieldPhoto) {
+            toast.error('Please capture a live location-tagged photo for Field check-in.');
+            return;
+        }
 
         setActionLoading(true);
         try {
             await portalAttendanceService.checkIn({
                 latitude: coords?.latitude,
                 longitude: coords?.longitude,
-                workMode: workMode
+                workMode: workMode,
+                ...(workMode === 'Field' && fieldPhoto ? { fieldPhoto } : {}),
             });
 
             toast.success('Checked In Successfully! 🎉');
+            clearFieldPhoto();
 
             // 🔄 RE-FETCH STATUS ON SUCCESS
             const updatedRecord = await portalAttendanceService.getTodayStatus();
@@ -215,6 +253,10 @@ export const useCheckIn = (onSuccessCallback?: () => void) => {
         actionLoading,
         loadingConfig,
         fetchGeo,
-        submitCheckIn
+        submitCheckIn,
+        fieldPhoto,
+        fieldPhotoPreview,
+        setFieldCapturedPhoto,
+        clearFieldPhoto,
     };
 };

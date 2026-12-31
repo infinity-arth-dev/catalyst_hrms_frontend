@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLiveRoster } from "@/hooks/attendance-hooks/useLiveRoster";
-import { MapPin } from "lucide-react";
+import { MapPin, Camera } from "lucide-react";
 import MapModal from "@/components/modals/MapModal";
 
 export default function LiveRoster() {
@@ -127,7 +127,14 @@ export default function LiveRoster() {
                         className="inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-green-800 bg-green-50 border border-green-300 hover:bg-green-100 dark:text-green-300 dark:bg-green-950/50 dark:border-green-800 dark:hover:bg-green-900/60 rounded-lg transition-colors shadow-sm"
                       >
                         <MapPin size={14} />
-                        View Map
+                        {row.fieldCheckInPhotoUrl ? (
+                          <>
+                            <span>Map & Photo</span>
+                            <Camera size={13} />
+                          </>
+                        ) : (
+                          <span>View Map</span>
+                        )}
                       </button>
                     ) : (
                       <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">N/A</span>
@@ -154,6 +161,7 @@ export default function LiveRoster() {
         locationHistory={selectedMapData?.locationHistory || []}
         workMode={selectedMapData?.workMode}
         employeeName={selectedMapData?.employeeName}
+        fieldCheckInPhotoUrl={selectedMapData?.fieldCheckInPhotoUrl}
       />
     </div>
   );

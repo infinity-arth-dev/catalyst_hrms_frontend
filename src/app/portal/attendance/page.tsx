@@ -14,6 +14,8 @@ import {
   CalendarDays,
   CheckCircle,
   ScanFace,
+  Camera,
+  Trash2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -25,6 +27,7 @@ import WorkModeSelector from "@/components/portal/attendance/WorkModeSelector";
 import GeoLocationBadge from "@/components/portal/attendance/GeoLocationBadge";
 import LiveTimer from "@/components/portal/attendance/LiveTimer";
 import CheckOutReportModal from "@/components/portal/attendance/CheckOutReportModal";
+import FieldPhotoCaptureModal from "@/components/portal/attendance/FieldPhotoCaptureModal";
 
 export default function AttendancePage() {
   const router = useRouter();
@@ -37,6 +40,7 @@ export default function AttendancePage() {
     "checkin",
   );
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+  const [isFieldPhotoModalOpen, setIsFieldPhotoModalOpen] = useState(false);
 
   // Check if face is registered in user data
   const isFaceRegistered = Boolean(
@@ -51,6 +55,7 @@ export default function AttendancePage() {
     setWorkMode,
     geoStatus,
     geoDistance,
+    coords,
     config,
     todayRecord,
     managers,
@@ -60,6 +65,10 @@ export default function AttendancePage() {
     fetchGeo,
     submitCheckIn,
     submitCheckOut,
+    fieldPhoto,
+    fieldPhotoPreview,
+    setFieldCapturedPhoto,
+    clearFieldPhoto,
   } = useCheckIn(() => {
     // Optionally redirect, or just let the local state update to show "Shift Complete"
     // router.push('/portal/attendance/logs');
@@ -288,21 +297,83 @@ export default function AttendancePage() {
                   <p className="text-sm text-white/60 text-center max-w-sm mb-8 leading-relaxed">
                     {workMode === "Office"
                       ? "Ensure you're within the office zone, then check in securely with face verification."
-                      : `Check in securely from any location using ${workMode} mode.`}
+                      : workMode === "Field"
+                        ? "Take a live location-tagged photo right here, then complete face verification to check in."
+                        : `Check in securely from any location using ${workMode} mode.`}
                   </p>
 
-                  <div className="flex flex-col items-center w-full max-w-xs gap-6">
+                  <div className="flex flex-col items-center w-full max-w-xs gap-5">
                     <WorkModeSelector
                       currentMode={workMode}
                       onModeChange={setWorkMode}
                     />
+
+                    {/* Live Location-Tagged Photo Requirement for Field Check-In */}
+                    {workMode === "Field" && (
+                      <div className="w-full rounded-2xl bg-white/10 border border-white/20 p-3.5 space-y-3 backdrop-blur-sm">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold text-white flex items-center gap-1.5">
+                            <Camera size={14} className="text-emerald-300" />
+                            Field Live Photo *
+                          </span>
+                          {coords ? (
+                            <span className="text-[10px] font-mono text-emerald-300">
+                              GPS Ready
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-amber-300">
+                              GPS Pending
+                            </span>
+                          )}
+                        </div>
+
+                        {fieldPhotoPreview ? (
+                          <div className="space-y-2.5">
+                            <div className="relative rounded-xl overflow-hidden border border-white/20 bg-black/40">
+                              <img
+                                src={fieldPhotoPreview}
+                                alt="Field check-in preview"
+                                className="w-full h-36 object-cover"
+                              />
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setIsFieldPhotoModalOpen(true)}
+                                className="flex-1 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <Camera size={13} /> Retake Photo
+                              </button>
+                              <button
+                                type="button"
+                                onClick={clearFieldPhoto}
+                                className="p-2 rounded-xl bg-red-500/20 hover:bg-red-500/35 text-red-200 transition-colors cursor-pointer"
+                                title="Remove photo"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setIsFieldPhotoModalOpen(true)}
+                            disabled={coords === null}
+                            className="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 disabled:bg-white/10 disabled:text-white/40 disabled:cursor-not-allowed text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                          >
+                            <Camera size={15} />
+                            <span>Take Live Location Photo</span>
+                          </button>
+                        )}
+                      </div>
+                    )}
 
                     <button
                       onClick={initCheckIn}
                       disabled={!canAct || actionLoading}
                       className={`w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300 ${
                         canAct
-                          ? "bg-white text-[#0F1E3C] shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 active:scale-95"
+                          ? "bg-white text-[#0F1E3C] shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                           : "bg-white/10 text-white/40 cursor-not-allowed"
                       }`}
                     >
@@ -316,7 +387,7 @@ export default function AttendancePage() {
 
                     {/* Sub-hint for disabled states */}
                     {!canAct && !actionLoading && (
-                      <p className="text-xs text-white/50 text-center mt-[-10px]">
+                      <p className="text-xs text-white/60 text-center mt-[-6px]">
                         {geoStatus === "checking" &&
                           "📡 Verifying your location..."}
                         {geoStatus === "invalid" &&
@@ -324,6 +395,10 @@ export default function AttendancePage() {
                           `📍 You are ${geoDistance}m from office (out of range)`}
                         {geoStatus === "error" &&
                           "⚠️ GPS unavailable — tap refresh above"}
+                        {workMode === "Field" &&
+                          coords !== null &&
+                          !fieldPhoto &&
+                          "📷 Capture a live location photo above to enable Field Check-In"}
                       </p>
                     )}
                   </div>
@@ -430,6 +505,15 @@ export default function AttendancePage() {
         onSubmit={handleReportSubmit}
         managers={managers}
         isLoading={actionLoading}
+      />
+      <FieldPhotoCaptureModal
+        isOpen={isFieldPhotoModalOpen}
+        onClose={() => setIsFieldPhotoModalOpen(false)}
+        onCaptureConfirm={setFieldCapturedPhoto}
+        latitude={coords?.latitude}
+        longitude={coords?.longitude}
+        employeeName={user?.name}
+        employeeCode={user?.employeeCode}
       />
     </div>
   );

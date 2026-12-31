@@ -18,6 +18,20 @@ export const portalAttendanceService = {
     // Post the check-in data
     async checkIn(payload: CheckInPayload): Promise<any> {
         try {
+            if (payload.fieldPhoto) {
+                const formData = new FormData();
+                formData.append('workMode', payload.workMode);
+                if (payload.latitude != null) formData.append('latitude', String(payload.latitude));
+                if (payload.longitude != null) formData.append('longitude', String(payload.longitude));
+                formData.append('fieldPhoto', payload.fieldPhoto);
+
+                const response = await apiClient.post(EMPLOYEE_API.CHECK_IN, formData, {
+                    headers: { 'Content-Type': 'multipart/form-data' },
+                    timeout: 30000,
+                });
+                return response.data;
+            }
+
             const response = await apiClient.post(EMPLOYEE_API.CHECK_IN, payload);
             return response.data;
         } catch (error: any) {

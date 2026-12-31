@@ -97,6 +97,7 @@ export interface RawAttendanceDocument {
     lateMinutes?: number;
     status?: string;
     workMode:string;
+    fieldCheckInPhotoUrl?: string | null;
 }
 
 export interface RawPerformanceInsights {
@@ -140,4 +141,5 @@ export interface CheckInPayload {
     latitude?: number;
     longitude?: number;
     workMode: 'Office' | 'Field' | 'WFH' | string;
+    fieldPhoto?: File | null;
 }

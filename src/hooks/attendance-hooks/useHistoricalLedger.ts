@@ -26,6 +26,7 @@ export interface LedgerItem {
     checkOutLatitude?: number | null;
     checkOutLongitude?: number | null;
     locationHistory?: any[]; // Array of { latitude, longitude, timestamp }
+    fieldCheckInPhotoUrl?: string | null;
 }
 
 export interface HistoricalLedgerFilters {

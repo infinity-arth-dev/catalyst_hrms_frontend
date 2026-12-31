@@ -50,7 +50,6 @@ export default function LiveRoster() {
           >
             <option value="">All Modes</option>
             <option value="Office">Office</option>
-            <option value="WFH">WFH</option>
             <option value="Field">Field</option>
           </select>
           {/* Add Department Dropdown here similarly */}

@@ -249,7 +249,6 @@ export default function ManualAttendanceModal({
                                 className="w-full px-3.5 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue cursor-pointer"
                             >
                                 <option value="Office">Office</option>
-                                <option value="WFH">WFH</option>
                                 <option value="Field">Field</option>
                             </select>
                         </div>

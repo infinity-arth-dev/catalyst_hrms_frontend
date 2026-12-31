@@ -140,6 +140,6 @@ export interface SystemConfig {
 export interface CheckInPayload {
     latitude?: number;
     longitude?: number;
-    workMode: 'Office' | 'Field' | 'WFH' | string;
+    workMode: 'Office' | 'Field' | string;
     fieldPhoto?: File | null;
 }

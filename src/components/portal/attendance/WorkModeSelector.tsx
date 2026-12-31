@@ -8,7 +8,7 @@ interface WorkModeSelectorProps {
 }
 
 export default function WorkModeSelector({ currentMode, onModeChange }: WorkModeSelectorProps) {
-    const modes: WorkMode[] = ['Office', 'Field', 'WFH'];
+    const modes: WorkMode[] = ['Office', 'Field'];
 
     return (
         <div className="flex bg-gray-100 dark:bg-gray-800/80 p-1 rounded-xl w-full max-w-[340px]">

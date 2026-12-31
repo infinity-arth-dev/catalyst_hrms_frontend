@@ -6,7 +6,7 @@ import { SystemConfig } from '@/services/employeeProtalServices/types';
 import { logToTerminal } from '@/utils/terminalLogger';
 
 export type GeoStatus = 'checking' | 'valid' | 'invalid' | 'error' | 'permission_denied';
-export type WorkMode = 'Office' | 'Field' | 'WFH';
+export type WorkMode = 'Office' | 'Field';
 
 interface Coordinates {
     latitude: number;

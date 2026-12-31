@@ -14,7 +14,7 @@ export interface LiveRosterItem {
     inTime: string | null;  // ISO Date string or null
     outTime: string | null; // ISO Date string or null
     status: string;         // 'P', 'Half', 'A', etc.
-    workMode: string;       // 'Office', 'WFH', 'Field'
+    workMode: string;       // 'Office', 'Field'
     isLate: boolean;
     lateMinutes: number;
     latitude: number | null;

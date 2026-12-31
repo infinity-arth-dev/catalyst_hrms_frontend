@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, X, Loader2, AlertCircle } from 'lucide-react';
+import { MapPin, X, Loader2, AlertCircle, Camera, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export interface LocationPoint {
@@ -20,6 +20,7 @@ export interface MapModalProps {
     locationHistory?: LocationPoint[];
     workMode?: string;
     employeeName?: string;
+    fieldCheckInPhotoUrl?: string | null;
 }
 
 export default function MapModal({
@@ -31,7 +32,8 @@ export default function MapModal({
     checkOutLongitude,
     locationHistory = [],
     workMode,
-    employeeName
+    employeeName,
+    fieldCheckInPhotoUrl,
 }: MapModalProps) {
     const mapContainerRef = useRef<HTMLDivElement>(null);
     const mapInstanceRef = useRef<any>(null);
@@ -169,25 +171,57 @@ export default function MapModal({
                             </button>
                         </div>
 
-                        {/* Map Area */}
-                        <div className="p-4 flex-1 bg-gray-50 dark:bg-gray-800/50 relative min-h-[450px]">
-                            {!libReady && !mapError && (
-                                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                                    <Loader2 className="animate-spin text-brand-green" size={32} />
-                                    <p className="text-sm text-gray-500">Loading map assets...</p>
+                        {/* Map & Optional Field Photo Area */}
+                        <div className="p-4 flex-1 bg-gray-50 dark:bg-gray-800/50 relative min-h-[450px] overflow-y-auto">
+                            <div className={`grid gap-4 ${fieldCheckInPhotoUrl ? 'grid-cols-1 lg:grid-cols-3' : 'grid-cols-1'}`}>
+                                <div className={`${fieldCheckInPhotoUrl ? 'lg:col-span-2' : ''} relative min-h-[450px]`}>
+                                    {!libReady && !mapError && (
+                                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                                            <Loader2 className="animate-spin text-brand-green" size={32} />
+                                            <p className="text-sm text-gray-500">Loading map assets...</p>
+                                        </div>
+                                    )}
+                                    {mapError && (
+                                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-red-50 dark:bg-red-900/10">
+                                            <AlertCircle size={32} className="text-red-600" />
+                                            <p className="font-semibold text-red-600">Failed to load map</p>
+                                            <button onClick={() => window.location.reload()} className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm">Retry</button>
+                                        </div>
+                                    )}
+                                    <div
+                                        ref={mapContainerRef}
+                                        className={`h-[450px] w-full rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 ${libReady && !mapError ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300 z-0`}
+                                    />
                                 </div>
-                            )}
-                            {mapError && (
-                                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-red-50 dark:bg-red-900/10">
-                                    <AlertCircle size={32} className="text-red-600" />
-                                    <p className="font-semibold text-red-600">Failed to load map</p>
-                                    <button onClick={() => window.location.reload()} className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm">Retry</button>
-                                </div>
-                            )}
-                            <div
-                                ref={mapContainerRef}
-                                className={`h-[450px] w-full rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 ${libReady && !mapError ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300 z-0`}
-                            />
+
+                                {fieldCheckInPhotoUrl && (
+                                    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-3 flex flex-col justify-between">
+                                        <div>
+                                            <div className="flex items-center justify-between mb-2">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
+                                                    <Camera size={14} className="text-brand-green" />
+                                                    Field Check-In Photo
+                                                </span>
+                                                <a
+                                                    href={fieldCheckInPhotoUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-xs font-semibold text-brand-blue hover:underline inline-flex items-center gap-1"
+                                                >
+                                                    Full View <ExternalLink size={12} />
+                                                </a>
+                                            </div>
+                                            <a href={fieldCheckInPhotoUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden border border-gray-100 dark:border-gray-800 bg-black">
+                                                <img
+                                                    src={fieldCheckInPhotoUrl}
+                                                    alt={`${employeeName || 'Employee'} field check-in`}
+                                                    className="w-full h-[380px] object-contain"
+                                                />
+                                            </a>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                         </div>
 
                         {/* Footer Legend */}

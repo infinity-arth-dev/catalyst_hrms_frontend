@@ -19,6 +19,7 @@ export interface LiveRosterItem {
     lateMinutes: number;
     latitude: number | null;
     longitude: number | null;
+    fieldCheckInPhotoUrl?: string | null;
 }
 
 export function useLiveRoster() {

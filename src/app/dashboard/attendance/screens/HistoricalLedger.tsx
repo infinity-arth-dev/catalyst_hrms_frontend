@@ -4,7 +4,7 @@ import MapModal from "@/components/modals/MapModal";
 import { useHistoricalLedger } from "@/hooks/attendance-hooks/useHistoricalLedger";
 import { formatHours } from "@/utils/Date-TimeHelpers";
 import { useDepartments } from "@/hooks/department-hooks/useDepartments";
-import { MapPin } from "lucide-react";
+import { MapPin, Camera } from "lucide-react";
 
 export default function HistoricalLedger() {
     const { data, loading, pagination, filters, modal, mapModal } = useHistoricalLedger();
@@ -187,7 +187,14 @@ export default function HistoricalLedger() {
                                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-green-800 bg-green-50 border border-green-300 hover:bg-green-100 dark:text-green-300 dark:bg-green-950/50 dark:border-green-800 dark:hover:bg-green-900/60 rounded-lg transition-colors cursor-pointer shadow-sm"
                                             >
                                                 <MapPin size={14} />
-                                                View Map
+                                                {row.fieldCheckInPhotoUrl ? (
+                                                    <>
+                                                        <span>Map & Photo</span>
+                                                        <Camera size={13} />
+                                                    </>
+                                                ) : (
+                                                    <span>View Map</span>
+                                                )}
                                             </button>
                                         ) : (
                                             <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">N/A</span>
@@ -291,6 +298,24 @@ export default function HistoricalLedger() {
                                         {modal.selectedRecord.issuesFaced || "No issues reported."}
                                     </p>
                                 </div>
+
+                                {modal.selectedRecord.fieldCheckInPhotoUrl && (
+                                    <div>
+                                        <p className="text-xs font-semibold text-secondary dark:text-gray-500 uppercase tracking-wider mb-1">Field Check-In Photo</p>
+                                        <a
+                                            href={modal.selectedRecord.fieldCheckInPhotoUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="block rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-black"
+                                        >
+                                            <img
+                                                src={modal.selectedRecord.fieldCheckInPhotoUrl}
+                                                alt="Field Check-In"
+                                                className="w-full max-h-64 object-contain"
+                                            />
+                                        </a>
+                                    </div>
+                                )}
                             </div>
                         </div>
 
@@ -320,6 +345,7 @@ export default function HistoricalLedger() {
                 locationHistory={mapModal.selectedMapData?.locationHistory || []}
                 workMode={mapModal.selectedMapData?.workMode}
                 employeeName={mapModal.selectedMapData?.employeeName}
+                fieldCheckInPhotoUrl={mapModal.selectedMapData?.fieldCheckInPhotoUrl}
             />
         </div>
     );
